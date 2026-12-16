@@ -5,13 +5,9 @@ Página web estática (HTML + Tailwind por CDN) creada a partir del diseño de S
 ## Estructura
 
 - `index.html` — la página.
-- `img/` — fotos de la web. Nombres esperados:
-  - `hero.jpg` (portada)
-  - `proyecto-bano-chamartin.jpg`
-  - `proyecto-local-salamanca.jpg`
-  - `proyecto-portal-chamberi.jpg`
-
-  Mientras falte una foto se muestra un marcador con el nombre del archivo.
+- Fotos: de momento son fotos de ejemplo de [Unsplash](https://unsplash.com) (licencia libre), enlazadas desde `index.html`.
+  Para usar fotos propias, guárdalas en `img/` y cambia el `src` de cada `<img>` por `img/<nombre>.jpg`.
+  Si una foto no carga, se muestra un marcador con la ruta esperada.
 - `stitch_web_multireformas_profesionales/` — exportación original del diseño (referencia).
 - `serve.ps1` — servidor local para desarrollo en Windows, sin dependencias.
 

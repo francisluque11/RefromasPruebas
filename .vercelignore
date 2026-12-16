@@ -1,0 +1,5 @@
+# Archivos que están en el repositorio pero no deben publicarse en la web
+serve.ps1
+README.md
+stitch_web_multireformas_profesionales/
+stitch_web_multireformas_profesionales.zip

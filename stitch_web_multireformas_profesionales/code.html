@@ -1,0 +1,604 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vértice Reformas — Multireformas y Mantenimiento Integral</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#1E3A5F',
+        'on-accent': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#1E3A5F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF1FF',
+        'light-on-secondary-container': '#133155',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EAF1FF',
+        'light-on-tertiary-container': '#003259',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#231914',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#F2DFD6',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF8F6',
+        'light-surface-container': '#FFF1EB',
+        'light-surface-container-high': '#F8E4DB',
+        'light-surface-container-highest': '#F2DFD6',
+        'light-on-surface': '#231914',
+        'light-surface-variant': '#FADDCE',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#897267',
+        'light-outline-variant': '#DDC1B3',
+        'light-inverse-surface': '#231914',
+        'light-inverse-on-surface': '#FFEDE5',
+        'light-inverse-primary': '#FFB68E',
+        'dark-primary': '#FFB68E',
+        'dark-on-primary': '#532200',
+        'dark-primary-container': '#B45309',
+        'dark-on-primary-container': '#FFF1EB',
+        'dark-secondary': '#ADC8F5',
+        'dark-on-secondary': '#133155',
+        'dark-secondary-container': '#2F4A70',
+        'dark-on-secondary-container': '#EBF1FF',
+        'dark-tertiary': '#9FCAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#00497E',
+        'dark-on-tertiary-container': '#EAF1FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B110C',
+        'dark-on-background': '#F2DFD6',
+        'dark-surface': '#1B110C',
+        'dark-surface-dim': '#150C08',
+        'dark-surface-bright': '#433731',
+        'dark-surface-container-lowest': '#150C08',
+        'dark-surface-container-low': '#231914',
+        'dark-surface-container': '#281D18',
+        'dark-surface-container-high': '#332822',
+        'dark-surface-container-highest': '#3E322C',
+        'dark-on-surface': '#F2DFD6',
+        'dark-surface-variant': '#564338',
+        'dark-on-surface-variant': '#DDC1B3',
+        'dark-outline': '#A48C7F',
+        'dark-outline-variant': '#564338',
+        'dark-inverse-surface': '#F2DFD6',
+        'dark-inverse-on-surface': '#3A2E28',
+        'dark-inverse-primary': '#9B4500',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Sora"', 'sans-serif'],
+        'body': ['"Nunito Sans"', 'sans-serif'],
+        'label': ['"Nunito Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.03em', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&amp;family=Sora:wght@600;700&amp;family=Space+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="#" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded">
+          <span class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">architecture</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Vértice Reformas</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">MULTISERVICIOS</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="#servicios" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Servicios</a>
+          <a href="#trabajos" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Trabajos realizados</a>
+          <a href="#clientes" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Clientes</a>
+          <a href="#garantia" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Garantía</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <a href="tel:900104280" class="hidden sm:inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-light-secondary hover:text-light-primary tabular-nums transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+            <span data-design-text-token="mono-sm">900 104 280 · 24h</span>
+          </a>
+          <a href="#presupuesto-rapido" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container px-gutter-lg py-2.5 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span data-design-text-token="label-lg">Pedir presupuesto</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Asymmetric Hero with Floating Quick-Quote Card -->
+      <section class="bg-light-surface-container-low border-b border-light-outline-variant py-section-sm lg:py-section-lg">
+        <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-sm self-start bg-light-surface-container px-3 py-1.5 rounded-full border border-light-outline-variant">
+              <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">verified</span>
+              <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Equipo propio · Presupuesto cerrado en 24h</span>
+            </div>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface text-balance">Reformas y reparaciones con cinco oficios bajo un mismo techo</h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">Resolvemos desde una avería urgente hasta una reforma integral de vivienda, local o comunidad. Técnicos propios en fontanería, albañilería, pintura, cerrajería y electricidad, sin subcontratas ni sorpresas.</p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="#trabajos" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm bg-light-secondary text-light-on-secondary hover:opacity-90 px-gutter-lg py-3 rounded font-label text-label-lg transition-opacity duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Ver trabajos realizados</span>
+              </a>
+              <a href="tel:900104280" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center gap-gutter-sm bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container px-gutter-lg py-3 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">emergency</span>
+                <span data-design-text-token="label-lg">Urgencias 24h</span>
+              </a>
+            </div>
+
+            <div class="pt-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB7TJqSqdcWR__bmoMFxcSjE2l5CknlUwS-1ushnhRc3t6S-0w6evlMPOjhhBVFrWPi6UDMCwt_IGQccX_rJKi73tSM1ARUI-MkZ1OYlI8tXSu1NB2z6euelOXWpZNZhI0CrRqHerw1tR1OEblWDgrKmZQLGEmXhMnb1x4K1UZhUdgxJYRRTM1B7QDbpM9SxSlT93a6ba5hSMeFc32eEOndTKBOEAXdO8R0OoHq5yW0rDPRBGShiQ" alt="Salón y cocina recién reformados con luz natural y acabados en madera y blanco" class="w-full h-64 object-cover rounded-md border border-light-outline-variant">
+            </div>
+          </div>
+
+          <!-- Floating Quote Card -->
+          <div id="presupuesto-rapido" class="lg:col-span-5">
+            <div data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-md p-gutter-xl flex flex-col gap-gutter-lg">
+              <header class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">SIN COMPROMISO</span>
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Calcula tu presupuesto</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Cuéntanos qué necesitas y un jefe de obra te contactará hoy mismo.</p>
+              </header>
+
+              <form id="hero-quote-form" class="flex flex-col gap-gutter-md">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Servicio principal</span>
+                  <select class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <option value="fontaneria">Fontanería</option>
+                    <option value="albanileria">Albañilería</option>
+                    <option value="pintura">Pintura</option>
+                    <option value="cerrajeria">Cerrajería</option>
+                    <option value="electricidad">Electricidad</option>
+                    <option value="integral">Reforma integral (varios oficios)</option>
+                  </select>
+                </label>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Tipo de cliente</span>
+                  <select class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <option value="particular">Particular / Vivienda</option>
+                    <option value="empresa">Empresa / Local comercial</option>
+                    <option value="comunidad">Comunidad de vecinos</option>
+                  </select>
+                </label>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+                    <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Nombre</span>
+                    <input type="text" required placeholder="Ej. Laura Gómez" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  </label>
+                  <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+                    <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Teléfono</span>
+                    <input type="tel" inputmode="numeric" required placeholder="612 345 678" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary tabular-nums">
+                  </label>
+                </div>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Breve descripción</span>
+                  <textarea rows="2" placeholder="Ej. Cambiar bañera por plato de ducha y pintar dos habitaciones" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+                </label>
+
+                <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container px-gutter-lg py-3 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">request_quote</span>
+                  <span data-design-text-token="label-lg">Solicitar presupuesto gratis</span>
+                </button>
+              </form>
+
+              <div id="hero-quote-success" hidden class="bg-light-surface-container border border-light-outline-variant rounded p-gutter-md flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-success text-title-lg" aria-hidden="true">check_circle</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Solicitud recibida</span>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Nuestro coordinador de obra te llamará en menos de 2 horas para concertar visita o valoración.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trust Metrics Strip -->
+      <section id="garantia" class="bg-light-secondary text-light-on-secondary py-gutter-xl">
+        <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-headline-md tabular-nums" data-design-text-token="headline-md">+1.450</span>
+            <span class="font-body text-body-sm text-light-secondary-container" data-design-text-token="body-sm">Intervenciones completadas al año</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-headline-md tabular-nums" data-design-text-token="headline-md">&lt; 45 min</span>
+            <span class="font-body text-body-sm text-light-secondary-container" data-design-text-token="body-sm">Llegada en urgencias 24 horas</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-headline-md tabular-nums" data-design-text-token="headline-md">2 años</span>
+            <span class="font-body text-body-sm text-light-secondary-container" data-design-text-token="body-sm">Garantía escrita en mano de obra</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-headline-md tabular-nums" data-design-text-token="headline-md">100%</span>
+            <span class="font-body text-body-sm text-light-secondary-container" data-design-text-token="body-sm">Técnicos propios asegurados</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Staggered 5-Trade Showcase -->
+      <section id="servicios" class="py-section-lg bg-light-surface">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <header class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm max-w-2xl">
+              <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">CINCO ESPECIALIDADES</span>
+              <h2 class="font-display text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">Nuestros servicios de multireformas</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Coordinamos cada gremio para que no tengas que perseguir a cinco profesionales distintos. Un único interlocutor y factura unificada.</p>
+            </div>
+            <a href="#presupuesto-rapido" class="font-label text-label-lg text-light-primary hover:underline inline-flex items-center gap-gutter-xs self-start md:self-auto">
+              <span data-design-text-token="label-lg">Combinar varios oficios</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </header>
+
+          <!-- Asymmetric 12-col grid: 2 primary wide cards + 3 secondary cards -->
+          <div class="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-gutter-lg items-stretch">
+            <!-- 1. Fontanería -->
+            <a href="#presupuesto-rapido" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="md:col-span-3 lg:col-span-6 h-full bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Fontanería</h3>
+                  <span class="w-11 h-11 rounded bg-light-surface-container text-light-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">plumbing</span>
+                  </span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Detección y reparación de fugas sin romper innecesariamente, desatascos, cambio de bajantes, calderas, termos y renovación completa de baños y cocinas.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <span class="font-label text-label-sm bg-light-surface text-light-on-surface-variant border border-light-outline-variant px-2.5 py-1 rounded-full" data-design-text-token="label-sm">Fugas 24h</span>
+                <span class="font-label text-label-sm bg-light-surface text-light-on-surface-variant border border-light-outline-variant px-2.5 py-1 rounded-full" data-design-text-token="label-sm">Grifería y sanitarios</span>
+                <span class="font-label text-label-sm bg-light-surface text-light-on-surface-variant border border-light-outline-variant px-2.5 py-1 rounded-full" data-design-text-token="label-sm">Bajantes</span>
+              </div>
+            </a>
+
+            <!-- 2. Electricidad -->
+            <a href="#presupuesto-rapido" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="md:col-span-3 lg:col-span-6 h-full bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Electricidad</h3>
+                  <span class="w-11 h-11 rounded bg-light-surface-container text-light-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bolt</span>
+                  </span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Instaladores autorizados para cuadros eléctricos, boletines CIE, iluminación LED técnica en locales, puntos de recarga y resolución urgente de cortocircuitos.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <span class="font-label text-label-sm bg-light-surface text-light-on-surface-variant border border-light-outline-variant px-2.5 py-1 rounded-full" data-design-text-token="label-sm">Boletines CIE</span>
+                <span class="font-label text-label-sm bg-light-surface text-light-on-surface-variant border border-light-outline-variant px-2.5 py-1 rounded-full" data-design-text-token="label-sm">Cuadros</span>
+                <span class="font-label text-label-sm bg-light-surface text-light-on-surface-variant border border-light-outline-variant px-2.5 py-1 rounded-full" data-design-text-token="label-sm">Iluminación LED</span>
+              </div>
+            </a>
+
+            <!-- 3. Albañilería -->
+            <a href="#presupuesto-rapido" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="md:col-span-2 lg:col-span-4 h-full bg-light-surface border border-light-outline-variant hover:border-light-primary rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Albañilería</h3>
+                  <span class="w-10 h-10 rounded bg-light-surface-container text-light-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">foundation</span>
+                  </span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Tabiquería de pladur y ladrillo, alicatados, solados porcelánicos, platos de ducha de obra y reparación de fachadas o patios.</p>
+              </div>
+              <span class="font-label text-label-md text-light-primary inline-flex items-center gap-gutter-xs" data-design-text-token="label-md">
+                Pedir valoración <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span>
+              </span>
+            </a>
+
+            <!-- 4. Pintura -->
+            <a href="#presupuesto-rapido" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="md:col-span-2 lg:col-span-4 h-full bg-light-surface border border-light-outline-variant hover:border-light-primary rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Pintura</h3>
+                  <span class="w-10 h-10 rounded bg-light-surface-container text-light-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">format_paint</span>
+                  </span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Alisado de gotelé, pintura plástica lavable, esmaltado de puertas, tratamientos antihumedad y rotación rápida de pisos y oficinas.</p>
+              </div>
+              <span class="font-label text-label-md text-light-primary inline-flex items-center gap-gutter-xs" data-design-text-token="label-md">
+                Pedir valoración <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span>
+              </span>
+            </a>
+
+            <!-- 5. Cerrajería -->
+            <a href="#presupuesto-rapido" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="md:col-span-2 lg:col-span-4 h-full bg-light-surface border border-light-outline-variant hover:border-light-primary rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Cerrajería</h3>
+                  <span class="w-10 h-10 rounded bg-light-surface-container text-light-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lock</span>
+                  </span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Apertura limpia sin daños, bombines antibumping de alta seguridad, cierres metálicos para locales y muelles de portales.</p>
+              </div>
+              <span class="font-label text-label-md text-light-primary inline-flex items-center gap-gutter-xs" data-design-text-token="label-md">
+                Pedir valoración <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Completed Projects Showcase (Trabajos realizados) -->
+      <section id="trabajos" class="py-section-lg bg-light-surface-container-low border-y border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <header class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm max-w-2xl">
+              <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">CASOS REALES</span>
+              <h2 class="font-display text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">Trabajos realizados recientemente</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Filtra por tipo de proyecto para ver cómo coordinamos varios oficios con plazos reales.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filtrar proyectos por cliente">
+              <button type="button" data-filter="all" class="filter-btn bg-light-secondary text-light-on-secondary px-gutter-md py-2 rounded-full font-label text-label-md transition-colors duration-state-change">Todos</button>
+              <button type="button" data-filter="vivienda" class="filter-btn bg-light-surface text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container px-gutter-md py-2 rounded-full font-label text-label-md transition-colors duration-state-change">Viviendas</button>
+              <button type="button" data-filter="local" class="filter-btn bg-light-surface text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container px-gutter-md py-2 rounded-full font-label text-label-md transition-colors duration-state-change">Locales</button>
+              <button type="button" data-filter="comunidad" class="filter-btn bg-light-surface text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container px-gutter-md py-2 rounded-full font-label text-label-md transition-colors duration-state-change">Comunidades</button>
+            </div>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Project 1 -->
+            <article data-category="vivienda" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="project-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9Ntyt4s10RTOXD8SEay3pum6EY_k_TkP498XRBqhsMii-y_d0SpuYbpEdJUX3694Qe-A03ThQG26rtqXSbAGYRPAT8TDKVNIw4Nc9RGNK4CGrMhR1tUsKAiKfZYuxkpQN4pGvN_GlMZV6pPOegIOjT3Te6tfBMXCN0dMyrcjmGeeGEBMqFfxbTZlWGA0tUuGCs9yVAXCVKnVivcRAx4J--btS25ic_caAqFnJ54FKv6p4O4hZeAAb" alt="Baño reformado con ducha de obra y grifería empotrada" class="w-full h-52 object-cover">
+              <div class="p-gutter-lg flex flex-col justify-between flex-1 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">VIVIENDA · 6 DÍAS</span>
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Baño completo en Chamartín</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Renovación de fontanería multicapa, alicatado rectificado, techo antihumedad y punto de luz estanco.</p>
+                </div>
+                <div class="flex flex-wrap gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+                  <span class="font-label text-label-sm text-light-secondary bg-light-secondary-container px-2.5 py-0.5 rounded-full" data-design-text-token="label-sm">Fontanería</span>
+                  <span class="font-label text-label-sm text-light-secondary bg-light-secondary-container px-2.5 py-0.5 rounded-full" data-design-text-token="label-sm">Albañilería</span>
+                  <span class="font-label text-label-sm text-light-secondary bg-light-secondary-container px-2.5 py-0.5 rounded-full" data-design-text-token="label-sm">Electricidad</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article data-category="local" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="project-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBG1pOybdQCI9fellH25SBByymiM1_W-5v2ei7GyvQCzH9x5ANpSB27jY38v3adMBGtPSUAYdAiIC05su56O-8qjTReRykYDLJkGHKfwU6UN3AFPxLa9dwH0Lu7pZ0KQ9NEwehyApzAxo3DJ9DXd7NYyTx-OslLegaVIbz0Z7qmkWnu39T-dDTKnu-ELJKLa7u4oAZjNFOj3qrHtokzNQsAY5y5bJeRpz_ujGG7UM71_z155YWl22wV" alt="Local comercial y estudio con iluminación LED y pintura lisa" class="w-full h-52 object-cover">
+              <div class="p-gutter-lg flex flex-col justify-between flex-1 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">LOCAL COMERCIAL · 9 DÍAS</span>
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Estudio y clínica en Salamanca</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Tabiquería acústica, cuadro eléctrico trifásico con boletín, carriles LED, pintura ecológica y cerradura electrónica.</p>
+                </div>
+                <div class="flex flex-wrap gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+                  <span class="font-label text-label-sm text-light-secondary bg-light-secondary-container px-2.5 py-0.5 rounded-full" data-design-text-token="label-sm">Electricidad</span>
+                  <span class="font-label text-label-sm text-light-secondary bg-light-secondary-container px-2.5 py-0.5 rounded-full" data-design-text-token="label-sm">Pintura</span>
+                  <span class="font-label text-label-sm text-light-secondary bg-light-secondary-container px-2.5 py-0.5 rounded-full" data-design-text-token="label-sm">Cerrajería</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 3 -->
+            <article data-category="comunidad" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="project-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCvZBGb9vgPaVKQUAH6g7MHpLieFBuP1pMbGw4HYAF1tId5hUNJbzvmVmvWbpxv55M70wwnQD8NzjnxnJR8bEvVnB1i8it8euq8bSWYdHYBZ80vlCqW8pVFlME41G2zid1PHe6JBH0yYIBWsQrVnIgN44cRfq7Kpe3rAHL1-fHMvf5-k9hJ6vH5iKvTbvoPPciV1W4IaaKvGlQB04PHKP7LxQK0vfrERsd2-Qxp3k-_CJHNVu78Tp7QGG8" alt="Portal comunitario renovado con puerta de seguridad e iluminación cálida" class="w-full h-52 object-cover">
+              <div class="p-gutter-lg flex flex-col justify-between flex-1 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">COMUNIDAD · 5 DÍAS</span>
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Portal y escalera en Chamberí</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Puerta de seguridad con control de accesos, sensores de presencia LED, saneado de humedades y pintura de 5 plantas.</p>
+                </div>
+                <div class="flex flex-wrap gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+                  <span class="font-label text-label-sm text-light-secondary bg-light-secondary-container px-2.5 py-0.5 rounded-full" data-design-text-token="label-sm">Cerrajería</span>
+                  <span class="font-label text-label-sm text-light-secondary bg-light-secondary-container px-2.5 py-0.5 rounded-full" data-design-text-token="label-sm">Pintura</span>
+                  <span class="font-label text-label-sm text-light-secondary bg-light-secondary-container px-2.5 py-0.5 rounded-full" data-design-text-token="label-sm">Albañilería</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Client Segments (Particulares, Empresas, Comunidades) -->
+      <section id="clientes" class="py-section-lg bg-light-surface">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <header class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">A TU MEDIDA</span>
+            <h2 class="font-display text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">Soluciones para cada tipo de cliente</h2>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">home</span>
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Particulares y viviendas</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Pequeñas reparaciones del hogar, puesta a punto para alquiler o reformas de baño y cocina con limpieza diaria garantizada.</p>
+              </div>
+              <footer>
+                <a href="#presupuesto-rapido" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline" data-design-text-token="label-md">
+                  Solicitar visita en casa <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">storefront</span>
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Empresas y locales</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Horarios nocturnos o de fin de semana para no detener tu actividad comercial. Facturación mensual y certificados oficiales.</p>
+              </div>
+              <footer>
+                <a href="#presupuesto-rapido" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline" data-design-text-token="label-md">
+                  Presupuesto para negocio <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">apartment</span>
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Comunidades de vecinos</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Mantenimiento preventivo para administradores de fincas: cerraduras de portal, bajantes, alumbrado y pintura de zonas comunes.</p>
+              </div>
+              <footer>
+                <a href="#presupuesto-rapido" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline" data-design-text-token="label-md">
+                  Plan para administradores <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-inverse-surface text-light-inverse-on-surface py-section-sm border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">architecture</span>
+            </span>
+            <span class="font-headline text-title-lg" data-design-text-token="title-lg">Vértice Reformas</span>
+          </div>
+          <p class="font-body text-body-sm text-light-surface-variant max-w-prose" data-design-text-token="body-sm">Empresa de multireformas y mantenimiento técnico con equipo propio. Presupuestos cerrados y garantía de 2 años por escrito.</p>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-inverse-primary" data-design-text-token="label-md">Servicios</span>
+          <a href="#servicios" class="font-body text-body-sm hover:underline" data-design-text-token="body-sm">Fontanería</a>
+          <a href="#servicios" class="font-body text-body-sm hover:underline" data-design-text-token="body-sm">Albañilería</a>
+          <a href="#servicios" class="font-body text-body-sm hover:underline" data-design-text-token="body-sm">Pintura</a>
+          <a href="#servicios" class="font-body text-body-sm hover:underline" data-design-text-token="body-sm">Cerrajería</a>
+          <a href="#servicios" class="font-body text-body-sm hover:underline" data-design-text-token="body-sm">Electricidad</a>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-inverse-primary" data-design-text-token="label-md">Contacto directo</span>
+          <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">900 104 280 (Urgencias 24h)</span>
+          <span class="font-body text-body-sm" data-design-text-token="body-sm">hola@verticereformas.es</span>
+          <span class="font-body text-body-sm text-light-surface-variant" data-design-text-token="body-sm">C/ de Velázquez 86, Madrid · L-V 08:00–20:00</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('hero-quote-form');
+      var success = document.getElementById('hero-quote-success');
+      if (form && success) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          form.hidden = true;
+          success.hidden = false;
+        });
+      }
+
+      var filterButtons = document.querySelectorAll('.filter-btn');
+      var projectCards = document.querySelectorAll('.project-card');
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-filter');
+          filterButtons.forEach(function (b) {
+            b.className = 'filter-btn bg-light-surface text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container px-gutter-md py-2 rounded-full font-label text-label-md transition-colors duration-state-change';
+          });
+          btn.className = 'filter-btn bg-light-secondary text-light-on-secondary px-gutter-md py-2 rounded-full font-label text-label-md transition-colors duration-state-change';
+
+          projectCards.forEach(function (card) {
+            var cat = card.getAttribute('data-category');
+            card.hidden = target !== 'all' && cat !== target;
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

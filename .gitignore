@@ -1,0 +1,10 @@
+# Configuración local de Claude
+.claude/
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Vercel CLI
+.vercel/

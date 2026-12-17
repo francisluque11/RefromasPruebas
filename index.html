@@ -1,7 +1,15 @@
 <!DOCTYPE html><html lang="es"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vértice Reformas — Multireformas y Mantenimiento Integral</title>
+  <title>Vértice Reformas — Multirreformas y mantenimiento integral en Madrid</title>
+  <meta name="description" content="Reformas y reparaciones en Madrid con equipo propio: fontanería, albañilería, pintura, cerrajería y electricidad. Urgencias 24 h y presupuesto cerrado en 24 h.">
+  <meta name="theme-color" content="#903F00">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Vértice Reformas — Multirreformas en Madrid">
+  <meta property="og:description" content="Cinco oficios bajo un mismo techo. Urgencias 24 h y presupuesto cerrado en 24 h.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1649083048337-4aeb6dda80bb?w=1200&h=630&fit=crop&q=80&auto=format">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23903F00'/%3E%3Cpath d='M16 18h9l7 20 7-20h9L36 48h-8z' fill='%23fff'/%3E%3C/svg%3E">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -159,6 +167,36 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       background: repeating-linear-gradient(135deg, #FFF1EB 0 12px, #F8E4DB 12px 24px); color: #564338; }
     .img-placeholder .material-symbols-outlined { font-size: 32px; color: #903F00; }
     .img-placeholder small { font: 500 13px/18px "Space Mono", monospace; opacity: .8; }
+
+    /* Cabecera con sombra al hacer scroll */
+    .site-header { transition: box-shadow 200ms ease-out; }
+    .site-header.is-scrolled { box-shadow: 0 6px 24px -12px rgba(35, 25, 20, .25); }
+
+    /* Tarjetas: elevación suave al pasar el ratón */
+    [data-component-variant="interactive"], .project-card, [data-component-variant="action"], .step-card {
+      transition: transform 200ms cubic-bezier(.2,0,0,1), box-shadow 200ms cubic-bezier(.2,0,0,1), border-color 150ms ease-out;
+    }
+    [data-component-variant="interactive"]:hover, .project-card:hover, [data-component-variant="action"]:hover, .step-card:hover {
+      transform: translateY(-3px); box-shadow: 0 14px 32px -16px rgba(35, 25, 20, .28);
+    }
+    .project-card img { transition: transform 500ms cubic-bezier(.2,0,0,1); }
+    .project-card:hover img { transform: scale(1.04); }
+
+    /* Aparición suave al hacer scroll (solo si el usuario no pide reducir animaciones) */
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal { opacity: 0; transform: translateY(18px); transition: opacity 600ms ease-out, transform 600ms cubic-bezier(.2,0,0,1); }
+      .reveal.is-visible { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      [data-component-variant="interactive"]:hover, .project-card:hover, [data-component-variant="action"]:hover, .step-card:hover, .project-card:hover img { transform: none; }
+    }
+
+    /* Preguntas frecuentes */
+    .faq summary { list-style: none; cursor: pointer; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary .faq-icon { transition: transform 200ms ease-out; }
+    .faq[open] summary .faq-icon { transform: rotate(45deg); }
   </style>
   <script>
     // Si una foto de img/ aún no existe, se muestra un marcador con el nombre de archivo esperado.
@@ -178,11 +216,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }, true);
   </script>
 </head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased">
+<body class="bg-light-surface text-light-on-surface font-body antialiased pb-16 lg:pb-0">
   <div class="min-h-screen flex flex-col">
 
     <!-- Header -->
-    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+    <header class="site-header sticky top-0 z-30 bg-light-surface/95 backdrop-blur border-b border-light-outline-variant">
       <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
         <a href="#" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded">
           <span class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
@@ -197,8 +235,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-gutter-xl">
           <a href="#servicios" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Servicios</a>
           <a href="#trabajos" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Trabajos realizados</a>
+          <a href="#como-trabajamos" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Cómo trabajamos</a>
           <a href="#clientes" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Clientes</a>
-          <a href="#garantia" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Garantía</a>
+          <a href="#preguntas" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Preguntas</a>
         </nav>
 
         <div class="flex items-center gap-gutter-md">
@@ -206,7 +245,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
             <span data-design-text-token="mono-sm">900 104 280 · 24h</span>
           </a>
-          <a href="#presupuesto-rapido" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container px-gutter-lg py-2.5 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <a href="#presupuesto-rapido" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container px-gutter-lg py-2.5 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
             <span data-design-text-token="label-lg">Pedir presupuesto</span>
           </a>
           <button type="button" id="mobile-menu-btn" aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menú" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
@@ -218,8 +257,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-col gap-gutter-xs">
           <a href="#servicios" class="py-2 font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Servicios</a>
           <a href="#trabajos" class="py-2 font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Trabajos realizados</a>
+          <a href="#como-trabajamos" class="py-2 font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Cómo trabajamos</a>
           <a href="#clientes" class="py-2 font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Clientes</a>
-          <a href="#garantia" class="py-2 font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Garantía</a>
+          <a href="#preguntas" class="py-2 font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Preguntas frecuentes</a>
           <a href="tel:900104280" class="py-2 inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-light-secondary tabular-nums">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span> 900 104 280 · 24h
           </a>
@@ -238,7 +278,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Equipo propio · Presupuesto cerrado en 24h</span>
             </div>
 
-            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface text-balance">Reformas y reparaciones con cinco oficios bajo un mismo techo</h1>
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile sm:text-display-lg text-light-on-surface text-balance">Reformas y reparaciones con cinco oficios bajo un mismo techo</h1>
 
             <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">Resolvemos desde una avería urgente hasta una reforma integral de vivienda, local o comunidad. Técnicos propios en fontanería, albañilería, pintura, cerrajería y electricidad, sin subcontratas ni sorpresas.</p>
 
@@ -252,8 +292,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </a>
             </div>
 
-            <div class="pt-gutter-md">
-              <img src="https://images.unsplash.com/photo-1649083048337-4aeb6dda80bb?w=1400&h=560&fit=crop&q=80&auto=format" alt="Salón y cocina recién reformados con luz natural y acabados en madera y blanco" class="w-full h-64 object-cover rounded-md border border-light-outline-variant">
+            <div class="pt-gutter-md relative">
+              <img src="https://images.unsplash.com/photo-1649083048337-4aeb6dda80bb?w=1400&h=640&fit=crop&q=80&auto=format" alt="Salón y cocina recién reformados con luz natural y acabados en madera y blanco" class="w-full h-64 lg:h-80 object-cover rounded-md border border-light-outline-variant shadow-sm">
+              <div class="absolute left-4 bottom-4 flex items-center gap-gutter-sm bg-light-surface/95 backdrop-blur border border-light-outline-variant rounded-md px-gutter-md py-2.5 shadow-md">
+                <span class="w-9 h-9 rounded-full bg-light-surface-container text-success flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">workspace_premium</span>
+                </span>
+                <div class="flex flex-col">
+                  <span class="font-title text-title-md text-light-on-surface">Garantía de 2 años</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Por escrito en toda la mano de obra</span>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -350,7 +399,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <header class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
             <div class="flex flex-col gap-gutter-sm max-w-2xl">
               <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">CINCO ESPECIALIDADES</span>
-              <h2 class="font-display text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">Nuestros servicios de multireformas</h2>
+              <h2 class="font-display text-display-md-mobile sm:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">Nuestros servicios de multirreformas</h2>
               <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Coordinamos cada gremio para que no tengas que perseguir a cinco profesionales distintos. Un único interlocutor y factura unificada.</p>
             </div>
             <a href="#presupuesto-rapido" class="font-label text-label-lg text-light-primary hover:underline inline-flex items-center gap-gutter-xs self-start md:self-auto">
@@ -454,7 +503,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <header class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
             <div class="flex flex-col gap-gutter-sm max-w-2xl">
               <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">CASOS REALES</span>
-              <h2 class="font-display text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">Trabajos realizados recientemente</h2>
+              <h2 class="font-display text-display-md-mobile sm:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">Trabajos realizados recientemente</h2>
               <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Filtra por tipo de proyecto para ver cómo coordinamos varios oficios con plazos reales.</p>
             </div>
             <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filtrar proyectos por cliente">
@@ -520,12 +569,46 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
+      <!-- Cómo trabajamos -->
+      <section id="como-trabajamos" class="py-section-lg bg-light-secondary text-light-on-secondary">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <header class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span class="font-mono text-mono-sm text-light-inverse-primary">EN CUATRO PASOS</span>
+            <h2 class="font-display text-display-md-mobile sm:text-display-md text-balance">Así trabajamos contigo</h2>
+            <p class="font-body text-body-md text-light-secondary-container text-pretty">Sin sorpresas: sabes qué vamos a hacer, cuánto cuesta y cuándo terminamos antes de empezar.</p>
+          </header>
+
+          <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+            <li class="step-card bg-white/5 border border-white/15 rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="font-mono text-headline-md text-light-inverse-primary tabular-nums">01</span>
+              <h3 class="font-title text-title-lg">Nos cuentas qué necesitas</h3>
+              <p class="font-body text-body-sm text-light-secondary-container">Por teléfono, WhatsApp o con el formulario. Si es urgente, salimos en el momento.</p>
+            </li>
+            <li class="step-card bg-white/5 border border-white/15 rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="font-mono text-headline-md text-light-inverse-primary tabular-nums">02</span>
+              <h3 class="font-title text-title-lg">Visita y valoración</h3>
+              <p class="font-body text-body-sm text-light-secondary-container">Un jefe de obra revisa el trabajo en persona, sin coste y sin compromiso.</p>
+            </li>
+            <li class="step-card bg-white/5 border border-white/15 rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="font-mono text-headline-md text-light-inverse-primary tabular-nums">03</span>
+              <h3 class="font-title text-title-lg">Presupuesto cerrado</h3>
+              <p class="font-body text-body-sm text-light-secondary-container">En 24 horas tienes el precio final y el plazo por escrito. Lo que firmas es lo que pagas.</p>
+            </li>
+            <li class="step-card bg-white/5 border border-white/15 rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="font-mono text-headline-md text-light-inverse-primary tabular-nums">04</span>
+              <h3 class="font-title text-title-lg">Obra limpia y garantizada</h3>
+              <p class="font-body text-body-sm text-light-secondary-container">Un solo responsable coordina los oficios, recogemos cada día y te damos 2 años de garantía.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
       <!-- Client Segments (Particulares, Empresas, Comunidades) -->
       <section id="clientes" class="py-section-lg bg-light-surface">
         <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
           <header class="flex flex-col gap-gutter-sm max-w-2xl">
             <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">A TU MEDIDA</span>
-            <h2 class="font-display text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">Soluciones para cada tipo de cliente</h2>
+            <h2 class="font-display text-display-md-mobile sm:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">Soluciones para cada tipo de cliente</h2>
           </header>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
@@ -571,6 +654,76 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
+      <!-- Preguntas frecuentes -->
+      <section id="preguntas" class="py-section-lg bg-light-surface-container-low border-y border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          <header class="lg:col-span-4 flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-light-primary">RESOLVEMOS TUS DUDAS</span>
+            <h2 class="font-display text-display-md-mobile sm:text-display-md text-light-on-surface text-balance">Preguntas frecuentes</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">¿No encuentras la tuya? Llámanos y te respondemos al momento.</p>
+            <a href="tel:900104280" class="self-start inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline pt-gutter-xs">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span> 900 104 280
+            </a>
+          </header>
+
+          <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+            <details class="faq bg-light-surface border border-light-outline-variant rounded-md">
+              <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg font-title text-title-md text-light-on-surface">
+                ¿Cobráis por venir a ver el trabajo y hacer el presupuesto?
+                <span class="faq-icon material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">add</span>
+              </summary>
+              <p class="px-gutter-lg pb-gutter-lg -mt-gutter-xs font-body text-body-md text-light-on-surface-variant">No. La visita y el presupuesto son gratuitos y sin compromiso. Solo en urgencias fuera de horario se cobra la salida, y te lo decimos antes de ir.</p>
+            </details>
+            <details class="faq bg-light-surface border border-light-outline-variant rounded-md">
+              <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg font-title text-title-md text-light-on-surface">
+                ¿El precio del presupuesto puede cambiar durante la obra?
+                <span class="faq-icon material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">add</span>
+              </summary>
+              <p class="px-gutter-lg pb-gutter-lg -mt-gutter-xs font-body text-body-md text-light-on-surface-variant">No, el presupuesto es cerrado. Si durante la obra decides añadir algo, te lo presupuestamos aparte y no se hace sin tu aprobación.</p>
+            </details>
+            <details class="faq bg-light-surface border border-light-outline-variant rounded-md">
+              <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg font-title text-title-md text-light-on-surface">
+                ¿Cuánto tarda una reforma de baño o de cocina?
+                <span class="faq-icon material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">add</span>
+              </summary>
+              <p class="px-gutter-lg pb-gutter-lg -mt-gutter-xs font-body text-body-md text-light-on-surface-variant">Un baño completo suele llevar entre 5 y 8 días laborables, y una cocina entre 8 y 12. El plazo exacto va por escrito en el presupuesto.</p>
+            </details>
+            <details class="faq bg-light-surface border border-light-outline-variant rounded-md">
+              <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg font-title text-title-md text-light-on-surface">
+                ¿Hacéis también reparaciones pequeñas?
+                <span class="faq-icon material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">add</span>
+              </summary>
+              <p class="px-gutter-lg pb-gutter-lg -mt-gutter-xs font-body text-body-md text-light-on-surface-variant">Sí: un grifo que gotea, un enchufe que no funciona, una cerradura atascada o una pared con humedad. No hay trabajo demasiado pequeño.</p>
+            </details>
+            <details class="faq bg-light-surface border border-light-outline-variant rounded-md">
+              <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg font-title text-title-md text-light-on-surface">
+                ¿En qué zonas trabajáis?
+                <span class="faq-icon material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">add</span>
+              </summary>
+              <p class="px-gutter-lg pb-gutter-lg -mt-gutter-xs font-body text-body-md text-light-on-surface-variant">En Madrid capital y municipios cercanos. Para urgencias 24 horas, llámanos y te confirmamos el tiempo de llegada a tu zona.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Llamada final -->
+      <section class="bg-light-primary text-light-on-primary">
+        <div class="max-w-7xl mx-auto px-page-margin py-section-sm flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs max-w-2xl">
+            <h2 class="font-headline text-headline-lg text-balance">¿Tienes una avería o una reforma en mente?</h2>
+            <p class="font-body text-body-lg text-light-on-primary-container">Cuéntanoslo hoy y mañana tienes tu presupuesto cerrado.</p>
+          </div>
+          <div class="flex flex-wrap gap-gutter-md">
+            <a href="#presupuesto-rapido" class="inline-flex items-center justify-center gap-gutter-sm bg-light-surface text-light-primary hover:bg-light-surface-container px-gutter-lg py-3 rounded font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">request_quote</span> Pedir presupuesto
+            </a>
+            <a href="tel:900104280" class="inline-flex items-center justify-center gap-gutter-sm border border-white/50 hover:bg-white/10 px-gutter-lg py-3 rounded font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span> 900 104 280
+            </a>
+          </div>
+        </div>
+      </section>
+
     </main>
 
     <!-- Footer -->
@@ -583,7 +736,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </span>
             <span class="font-headline text-title-lg" data-design-text-token="title-lg">Vértice Reformas</span>
           </div>
-          <p class="font-body text-body-sm text-light-surface-variant max-w-prose" data-design-text-token="body-sm">Empresa de multireformas y mantenimiento técnico con equipo propio. Presupuestos cerrados y garantía de 2 años por escrito.</p>
+          <p class="font-body text-body-sm text-light-surface-variant max-w-prose" data-design-text-token="body-sm">Empresa de multirreformas y mantenimiento técnico con equipo propio. Presupuestos cerrados y garantía de 2 años por escrito.</p>
         </div>
 
         <div class="md:col-span-3 flex flex-col gap-gutter-xs">
@@ -600,15 +753,59 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">900 104 280 (Urgencias 24h)</span>
           <span class="font-body text-body-sm" data-design-text-token="body-sm">hola@verticereformas.es</span>
           <span class="font-body text-body-sm text-light-surface-variant" data-design-text-token="body-sm">C/ de Velázquez 86, Madrid · L-V 08:00–20:00</span>
-          <span class="font-body text-body-sm text-light-surface-variant pt-gutter-sm">Fotos: <a href="https://unsplash.com" class="hover:underline" target="_blank" rel="noopener">Unsplash</a></span>
         </div>
+      </div>
+      <div class="max-w-7xl mx-auto px-page-margin mt-gutter-xl pt-gutter-lg border-t border-white/10 flex flex-col sm:flex-row justify-between gap-gutter-sm font-body text-body-sm text-light-surface-variant">
+        <span>© 2026 Vértice Reformas · Web de demostración: empresa, datos y cifras ficticios.</span>
+        <span>Fotos: <a href="https://unsplash.com" class="hover:underline" target="_blank" rel="noopener">Unsplash</a></span>
       </div>
     </footer>
 
   </div>
 
+  <!-- Barra de contacto fija en móvil -->
+  <div class="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-light-surface/95 backdrop-blur border-t border-light-outline-variant px-gutter-md py-gutter-sm grid grid-cols-2 gap-gutter-sm" style="padding-bottom: max(8px, env(safe-area-inset-bottom));">
+    <a href="tel:900104280" class="inline-flex items-center justify-center gap-gutter-xs bg-light-surface text-light-on-surface border border-light-outline-variant rounded py-2.5 font-label text-label-lg">
+      <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">call</span> Llamar
+    </a>
+    <a href="#presupuesto-rapido" class="inline-flex items-center justify-center gap-gutter-xs bg-light-primary text-light-on-primary rounded py-2.5 font-label text-label-lg">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">request_quote</span> Presupuesto
+    </a>
+  </div>
+
   <script>
     (function () {
+      // Sombra en la cabecera al hacer scroll
+      var header = document.querySelector('.site-header');
+      if (header) {
+        var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      }
+
+      // Aparición suave de secciones y tarjetas
+      if ('IntersectionObserver' in window) {
+        var items = document.querySelectorAll('main section:not(:first-child) header, main section:not(:first-child) .grid > *, main section ol > li, .faq');
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var el = entry.target;
+            el.classList.add('is-visible');
+            io.unobserve(el);
+            // Al terminar la aparición se quita la animación para que el efecto hover vuelva a ser rápido
+            setTimeout(function () {
+              el.classList.remove('reveal', 'is-visible');
+              el.style.transitionDelay = '';
+            }, 900);
+          });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        items.forEach(function (el, i) {
+          el.classList.add('reveal');
+          el.style.transitionDelay = (i % 4) * 70 + 'ms';
+          io.observe(el);
+        });
+      }
+
       var menuBtn = document.getElementById('mobile-menu-btn');
       var menu = document.getElementById('mobile-menu');
       if (menuBtn && menu) {

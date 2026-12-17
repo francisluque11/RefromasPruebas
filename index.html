@@ -169,8 +169,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .img-placeholder small { font: 500 13px/18px "Space Mono", monospace; opacity: .8; }
 
     /* Cabecera con sombra al hacer scroll */
-    .site-header { transition: box-shadow 200ms ease-out; }
+    .site-header { transition: box-shadow 200ms ease-out, background-color 250ms ease-out, border-color 250ms ease-out; }
     .site-header.is-scrolled { box-shadow: 0 6px 24px -12px rgba(35, 25, 20, .25); }
+
+    /* Cabecera transparente sobre la foto de portada (hasta que se hace scroll o se abre el menú) */
+    .site-header.on-hero:not(.is-scrolled):not(.menu-open) { background-color: transparent; border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .site-header.on-hero:not(.is-scrolled):not(.menu-open) :is(.hdr-title, .hdr-sub, nav a, .hdr-phone, #mobile-menu-btn) { color: #fff; }
+    .site-header.on-hero:not(.is-scrolled):not(.menu-open) :is(nav a, .hdr-phone):hover { color: #FFB68E; }
+    .site-header.on-hero:not(.is-scrolled):not(.menu-open) .hdr-sub { opacity: .8; }
+    .site-header.on-hero:not(.is-scrolled):not(.menu-open) #mobile-menu-btn { border-color: rgba(255,255,255,.45); background: rgba(255,255,255,.08); }
+    .hero h1 { text-shadow: 0 2px 24px rgba(0,0,0,.25); }
 
     /* Tarjetas: elevación suave al pasar el ratón */
     [data-component-variant="interactive"], .project-card, [data-component-variant="action"], .step-card {
@@ -220,15 +228,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <div class="min-h-screen flex flex-col">
 
     <!-- Header -->
-    <header class="site-header sticky top-0 z-30 bg-light-surface/95 backdrop-blur border-b border-light-outline-variant">
+    <header class="site-header on-hero sticky top-0 z-30 bg-light-surface/95 backdrop-blur border-b border-light-outline-variant">
       <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
         <a href="#" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded">
           <span class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">architecture</span>
           </span>
           <div class="flex flex-col">
-            <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Vértice Reformas</span>
-            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">MULTISERVICIOS</span>
+            <span class="hdr-title font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Vértice Reformas</span>
+            <span class="hdr-sub font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">MULTISERVICIOS</span>
           </div>
         </a>
 
@@ -241,7 +249,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </nav>
 
         <div class="flex items-center gap-gutter-md">
-          <a href="tel:900104280" class="hidden sm:inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-light-secondary hover:text-light-primary tabular-nums transition-colors duration-state-change">
+          <a href="tel:900104280" class="hdr-phone hidden sm:inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-light-secondary hover:text-light-primary tabular-nums transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
             <span data-design-text-token="mono-sm">900 104 280 · 24h</span>
           </a>
@@ -269,41 +277,39 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <main class="flex-1">
 
-      <!-- Asymmetric Hero with Floating Quick-Quote Card -->
-      <section class="bg-light-surface-container-low border-b border-light-outline-variant py-section-sm lg:py-section-lg">
-        <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
-            <div class="inline-flex items-center gap-gutter-sm self-start bg-light-surface-container px-3 py-1.5 rounded-full border border-light-outline-variant">
-              <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">verified</span>
-              <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Equipo propio · Presupuesto cerrado en 24h</span>
+      <!-- Portada a pantalla completa con foto y formulario de presupuesto -->
+      <section class="hero relative isolate -mt-[81px] min-h-[100svh] flex items-center overflow-hidden bg-light-inverse-surface">
+        <img src="https://images.unsplash.com/photo-1649083048337-4aeb6dda80bb?w=2400&q=80&auto=format&fit=crop" alt="Salón y cocina recién reformados con luz natural y acabados en madera y blanco" fetchpriority="high" class="absolute inset-0 -z-10 w-full h-full object-cover">
+        <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#1B110C]/90 via-[#1B110C]/60 to-[#1B110C]/20" aria-hidden="true"></div>
+        <div class="absolute inset-x-0 top-0 h-40 -z-10 bg-gradient-to-b from-[#1B110C]/60 to-transparent" aria-hidden="true"></div>
+
+        <div class="w-full max-w-7xl mx-auto px-page-margin pt-32 pb-section-sm lg:pb-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg text-white">
+            <div class="inline-flex items-center gap-gutter-sm self-start bg-white/10 backdrop-blur px-3 py-1.5 rounded-full border border-white/25">
+              <span class="material-symbols-outlined text-light-inverse-primary text-title-md" aria-hidden="true">verified</span>
+              <span class="font-label text-label-md">Equipo propio · Presupuesto cerrado en 24h</span>
             </div>
 
-            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile sm:text-display-lg text-light-on-surface text-balance">Reformas y reparaciones con cinco oficios bajo un mismo techo</h1>
+            <h1 class="font-display text-display-lg-mobile sm:text-display-lg lg:text-[64px] lg:leading-[70px] text-balance drop-shadow-sm">Reformas y reparaciones con cinco oficios bajo un mismo techo</h1>
 
-            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">Resolvemos desde una avería urgente hasta una reforma integral de vivienda, local o comunidad. Técnicos propios en fontanería, albañilería, pintura, cerrajería y electricidad, sin subcontratas ni sorpresas.</p>
+            <p class="font-body text-body-lg text-white/85 max-w-prose text-pretty">Resolvemos desde una avería urgente hasta una reforma integral de vivienda, local o comunidad. Técnicos propios en fontanería, albañilería, pintura, cerrajería y electricidad, sin subcontratas ni sorpresas.</p>
 
             <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
-              <a href="#trabajos" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm bg-light-secondary text-light-on-secondary hover:opacity-90 px-gutter-lg py-3 rounded font-label text-label-lg transition-opacity duration-state-change ease-state-change">
-                <span data-design-text-token="label-lg">Ver trabajos realizados</span>
+              <a href="#trabajos" class="inline-flex items-center justify-center gap-gutter-sm bg-white text-light-on-surface hover:bg-light-surface-container px-gutter-lg py-3 rounded font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">photo_library</span>
+                Ver trabajos realizados
               </a>
-              <a href="tel:900104280" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center gap-gutter-sm bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container px-gutter-lg py-3 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change">
-                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">emergency</span>
-                <span data-design-text-token="label-lg">Urgencias 24h</span>
+              <a href="tel:900104280" class="inline-flex items-center justify-center gap-gutter-sm border border-white/60 text-white hover:bg-white/10 px-gutter-lg py-3 rounded font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">emergency</span>
+                Urgencias 24h
               </a>
             </div>
 
-            <div class="pt-gutter-md relative">
-              <img src="https://images.unsplash.com/photo-1649083048337-4aeb6dda80bb?w=1400&h=640&fit=crop&q=80&auto=format" alt="Salón y cocina recién reformados con luz natural y acabados en madera y blanco" class="w-full h-64 lg:h-80 object-cover rounded-md border border-light-outline-variant shadow-sm">
-              <div class="absolute left-4 bottom-4 flex items-center gap-gutter-sm bg-light-surface/95 backdrop-blur border border-light-outline-variant rounded-md px-gutter-md py-2.5 shadow-md">
-                <span class="w-9 h-9 rounded-full bg-light-surface-container text-success flex items-center justify-center">
-                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">workspace_premium</span>
-                </span>
-                <div class="flex flex-col">
-                  <span class="font-title text-title-md text-light-on-surface">Garantía de 2 años</span>
-                  <span class="font-body text-body-sm text-light-on-surface-variant">Por escrito en toda la mano de obra</span>
-                </div>
-              </div>
-            </div>
+            <ul class="flex flex-wrap gap-x-gutter-lg gap-y-gutter-sm pt-gutter-sm font-label text-label-md text-white/90">
+              <li class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-light-inverse-primary" aria-hidden="true">workspace_premium</span> Garantía de 2 años por escrito</li>
+              <li class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-light-inverse-primary" aria-hidden="true">engineering</span> Técnicos propios</li>
+              <li class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-light-inverse-primary" aria-hidden="true">schedule</span> Urgencias en menos de 45 min</li>
+            </ul>
           </div>
 
           <!-- Floating Quote Card -->
@@ -778,7 +784,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       // Sombra en la cabecera al hacer scroll
       var header = document.querySelector('.site-header');
       if (header) {
-        var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
+        var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 40); };
         window.addEventListener('scroll', onScroll, { passive: true });
         onScroll();
       }
@@ -811,6 +817,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (menuBtn && menu) {
         var setMenu = function (open) {
           menu.hidden = !open;
+          if (header) header.classList.toggle('menu-open', open);
           menuBtn.setAttribute('aria-expanded', String(open));
           menuBtn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
           menuBtn.querySelector('.material-symbols-outlined').textContent = open ? 'close' : 'menu';
